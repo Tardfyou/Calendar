@@ -1,0 +1,354 @@
+/* 简约莫奈色系样式 */
+:root {
+    --monet-bg: #f8f9fa;
+    --monet-light: #f0f4f8;
+    --monet-medium: #e8f0f5;
+    --monet-accent: #a8dadc;
+    --monet-text: #2c3e50;
+    --monet-border: #d1ecf1;
+    --monet-shadow: rgba(0, 0, 0, 0.08);
+    --monet-gold: #f5f0e8;
+    --monet-disabled: #f8f9fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif SC', 'Dancing Script', serif;
+    background: var(--monet-bg) url('back_whole.png') center/cover no-repeat fixed;
+    color: #1a252f;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px var(--monet-shadow);
+    border: 1px solid var(--monet-border);
+    backdrop-filter: blur(5px);
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+    font-size: 3rem;
+    color: #1a252f;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+    font-weight: 400;
+}
+
+.action-buttons {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.action-btn {
+    background: rgba(168, 218, 220, 0.9);
+    color: #1a252f;
+    border: 1px solid rgba(168, 218, 220, 0.7);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 6px rgba(168, 218, 220, 0.4);
+    backdrop-filter: blur(5px);
+}
+
+.action-btn:hover {
+    background: rgba(168, 218, 220, 1);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(168, 218, 220, 0.5);
+}
+
+.import-label {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.import-label:hover {
+    transform: translateY(-2px);
+}
+
+#schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.4) url('back_table.png') center/cover no-repeat;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--monet-shadow);
+    font-family: 'Noto Serif SC', serif;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+#schedule-table th {
+    background: rgba(240, 244, 248, 0.7);
+    color: #1a252f;
+    padding: 16px 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(1px);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+#schedule-table td {
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid var(--monet-border);
+    min-height: 60px;
+    vertical-align: middle;
+}
+
+#schedule-table tbody tr:nth-child(even) {
+    background: rgba(248, 248, 245, 0.1);
+}
+
+#schedule-table tbody tr:nth-child(odd) {
+    background: rgba(248, 248, 245, 0.5);
+}
+
+/* 时间段样式 */
+.time-period {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    font-weight: 600;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    min-width: 70px;
+    color: #1a252f;
+    background: rgba(245, 240, 232, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(0.5px);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.morning {
+    background: var(--monet-gold);
+}
+
+.afternoon {
+    background: var(--monet-light);
+}
+
+.evening {
+    background: var(--monet-medium);
+}
+
+/* 节次样式 */
+.period-number {
+    font-weight: 600;
+    background: rgba(240, 244, 248, 0.2);
+    min-width: 60px;
+    font-size: 1.1rem;
+    color: #1a252f;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(0.5px);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* 星期几标题 */
+.weekday {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 600;
+    color: var(--monet-text);
+}
+
+/* 可编辑单元格样式 */
+.schedule-cell {
+    background: rgba(255, 255, 255, 0.15);
+    outline: none;
+    border-radius: 6px;
+    padding: 8px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    min-height: 60px;
+    vertical-align: top;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.4;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(0.5px);
+}
+
+/* 不同日期的背景色 */
+.schedule-cell.monday-cell {
+    background: var(--monet-gold);
+}
+
+.schedule-cell.tuesday-cell {
+    background: var(--monet-light);
+}
+
+.schedule-cell.wednesday-cell {
+    background: var(--monet-medium);
+}
+
+.schedule-cell.thursday-cell {
+    background: var(--monet-light);
+}
+
+.schedule-cell.friday-cell {
+    background: var(--monet-medium);
+}
+
+.schedule-cell.saturday-cell {
+    background: var(--monet-light);
+}
+
+.schedule-cell.sunday-cell {
+    background: var(--monet-medium);
+}
+
+/* 可编辑单元格样式 */
+.schedule-cell.editable {
+    cursor: text;
+}
+
+.schedule-cell.editable:focus {
+    border-color: var(--monet-accent);
+    box-shadow: 0 0 0 2px rgba(168, 218, 220, 0.3);
+}
+
+/* 禁用单元格样式 - 显示编辑框但不保存数据 */
+.schedule-cell.disabled {
+    cursor: not-allowed;
+    opacity: 1;
+    pointer-events: none; /* 阻止所有鼠标事件 */
+    position: relative;
+    color: #1a252f;
+}
+
+.schedule-cell.disabled::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+}
+
+.schedule-cell.editable:empty::before {
+    content: "点击编辑...";
+    color: #1a252f;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    #schedule-table {
+        font-size: 0.9rem;
+    }
+
+    #schedule-table th,
+    #schedule-table td {
+        padding: 8px 6px;
+    }
+
+    .time-period {
+        min-width: 50px;
+        font-size: 1.1rem;
+    }
+
+    .period-number {
+        min-width: 45px;
+        font-size: 1rem;
+    }
+
+    .schedule-cell {
+        min-height: 50px;
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+        margin: 5px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+
+    #schedule-table {
+        font-size: 0.8rem;
+    }
+
+    #schedule-table th,
+    #schedule-table td {
+        padding: 6px 4px;
+    }
+
+    .schedule-cell {
+        min-height: 45px;
+        padding: 6px 4px;
+        font-size: 11px;
+    }
+}
+
+/* 选择文本样式 */
+::selection {
+    background: rgba(168, 218, 220, 0.4);
+    color: var(--monet-text);
+}
+
+/* 打印样式 */
+@media print {
+    body {
+        background: white !important;
+    }
+
+    .container {
+        box-shadow: none !important;
+        background: white !important;
+        border: none !important;
+    }
+
+    .schedule-cell {
+        border: 1px solid #ccc !important;
+        background: white !important;
+    }
+
+    h1 {
+        color: black !important;
+        text-shadow: none !important;
+    }
+}

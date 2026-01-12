@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计划表</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>xxx计划表</h1>
+        <div class="action-buttons">
+            <button id="export-btn" class="action-btn">导出数据</button>
+            <label for="import-file" class="action-btn import-label">导入数据</label>
+            <input type="file" id="import-file" accept=".json" style="display: none;">
+        </div>
+        <table id="schedule-table">
+            <thead>
+                <tr>
+                    <th class="time-period">时间段</th>
+                    <th class="period-number">节次</th>
+                    <th class="weekday">星期一</th>
+                    <th class="weekday">星期二</th>
+                    <th class="weekday">星期三</th>
+                    <th class="weekday">星期四</th>
+                    <th class="weekday">星期五</th>
+                    <th class="weekday">星期六</th>
+                    <th class="weekday">星期日</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 上午时间段 - 1-2节 -->
+                <tr class="morning-row">
+                    <td rowspan="2" class="time-period morning">上午</td>
+                    <td class="period-number">1-2</td>
+                    <td class="schedule-cell editable monday-cell" data-day="monday" data-period="1-2" contenteditable="true"></td>
+                    <td class="schedule-cell disabled tuesday-cell" data-day="tuesday" data-period="1-2" contenteditable="true"></td>
+                    <td class="schedule-cell disabled wednesday-cell" data-day="wednesday" data-period="1-2" contenteditable="true"></td>
+                    <td class="schedule-cell disabled thursday-cell" data-day="thursday" data-period="1-2" contenteditable="true"></td>
+                    <td class="schedule-cell disabled friday-cell" data-day="friday" data-period="1-2" contenteditable="true"></td>
+                    <td class="schedule-cell disabled saturday-cell" data-day="saturday" data-period="1-2" contenteditable="true"></td>
+                    <td class="schedule-cell disabled sunday-cell" data-day="sunday" data-period="1-2" contenteditable="true"></td>
+                </tr>
+
+                <!-- 上午时间段 - 3-4节 -->
+                <tr class="morning-row">
+                    <td class="period-number">3-4</td>
+                    <td class="schedule-cell editable monday-cell" data-day="monday" data-period="3-4" contenteditable="true"></td>
+                    <td class="schedule-cell disabled tuesday-cell" data-day="tuesday" data-period="3-4" contenteditable="true"></td>
+                    <td class="schedule-cell disabled wednesday-cell" data-day="wednesday" data-period="3-4" contenteditable="true"></td>
+                    <td class="schedule-cell disabled thursday-cell" data-day="thursday" data-period="3-4" contenteditable="true"></td>
+                    <td class="schedule-cell disabled friday-cell" data-day="friday" data-period="3-4" contenteditable="true"></td>
+                    <td class="schedule-cell disabled saturday-cell" data-day="saturday" data-period="3-4" contenteditable="true"></td>
+                    <td class="schedule-cell disabled sunday-cell" data-day="sunday" data-period="3-4" contenteditable="true"></td>
+                </tr>
+
+                <!-- 下午时间段 - 5-6节 -->
+                <tr class="afternoon-row">
+                    <td rowspan="2" class="time-period afternoon">下午</td>
+                    <td class="period-number">5-6</td>
+                    <td class="schedule-cell editable monday-cell" data-day="monday" data-period="5-6" contenteditable="true"></td>
+                    <td class="schedule-cell disabled tuesday-cell" data-day="tuesday" data-period="5-6" contenteditable="true"></td>
+                    <td class="schedule-cell disabled wednesday-cell" data-day="wednesday" data-period="5-6" contenteditable="true"></td>
+                    <td class="schedule-cell disabled thursday-cell" data-day="thursday" data-period="5-6" contenteditable="true"></td>
+                    <td class="schedule-cell disabled friday-cell" data-day="friday" data-period="5-6" contenteditable="true"></td>
+                    <td class="schedule-cell disabled saturday-cell" data-day="saturday" data-period="5-6" contenteditable="true"></td>
+                    <td class="schedule-cell disabled sunday-cell" data-day="sunday" data-period="5-6" contenteditable="true"></td>
+                </tr>
+
+                <!-- 下午时间段 - 7-8节 -->
+                <tr class="afternoon-row">
+                    <td class="period-number">7-8</td>
+                    <td class="schedule-cell editable monday-cell" data-day="monday" data-period="7-8" contenteditable="true"></td>
+                    <td class="schedule-cell disabled tuesday-cell" data-day="tuesday" data-period="7-8" contenteditable="true"></td>
+                    <td class="schedule-cell disabled wednesday-cell" data-day="wednesday" data-period="7-8" contenteditable="true"></td>
+                    <td class="schedule-cell disabled thursday-cell" data-day="thursday" data-period="7-8" contenteditable="true"></td>
+                    <td class="schedule-cell disabled friday-cell" data-day="friday" data-period="7-8" contenteditable="true"></td>
+                    <td class="schedule-cell disabled saturday-cell" data-day="saturday" data-period="7-8" contenteditable="true"></td>
+                    <td class="schedule-cell disabled sunday-cell" data-day="sunday" data-period="7-8" contenteditable="true"></td>
+                </tr>
+
+                <!-- 晚上时间段 - 9-10节 -->
+                <tr class="evening-row">
+                    <td class="time-period evening">晚上</td>
+                    <td class="period-number">9-10</td>
+                    <td class="schedule-cell editable monday-cell" data-day="monday" data-period="9-10" contenteditable="true"></td>
+                    <td class="schedule-cell disabled tuesday-cell" data-day="tuesday" data-period="9-10" contenteditable="true"></td>
+                    <td class="schedule-cell disabled wednesday-cell" data-day="wednesday" data-period="9-10" contenteditable="true"></td>
+                    <td class="schedule-cell disabled thursday-cell" data-day="thursday" data-period="9-10" contenteditable="true"></td>
+                    <td class="schedule-cell disabled friday-cell" data-day="friday" data-period="9-10" contenteditable="true"></td>
+                    <td class="schedule-cell disabled saturday-cell" data-day="saturday" data-period="9-10" contenteditable="true"></td>
+                    <td class="schedule-cell disabled sunday-cell" data-day="sunday" data-period="9-10" contenteditable="true"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
