@@ -232,11 +232,10 @@ h1 {
     box-shadow: 0 0 0 2px rgba(168, 218, 220, 0.3);
 }
 
-/* 禁用单元格样式 - 显示编辑框但不保存数据 */
+/* 辅助编辑单元格样式 - 可以编辑但视觉上有所区别 */
 .schedule-cell.disabled {
-    cursor: not-allowed;
-    opacity: 1;
-    pointer-events: none; /* 阻止所有鼠标事件 */
+    cursor: text;
+    opacity: 0.85;
     position: relative;
     color: #1a252f;
 }
@@ -248,15 +247,13 @@ h1 {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.2);
     pointer-events: none;
+    z-index: -1;
 }
 
-.schedule-cell.editable:empty::before {
-    content: "点击编辑...";
-    color: #1a252f;
-    font-style: italic;
-    opacity: 0.8;
+.schedule-cell[contenteditable="true"]:empty::before {
+    content: "";
 }
 
 /* 响应式设计 */

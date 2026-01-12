@@ -15,27 +15,19 @@ class ScheduleManager {
 
     // 初始化禁用单元格
     initializeDisabledCells() {
+        // 不再自动填充星期标签，让单元格保持空状态
+        // 用户可以自由编辑所有单元格
         const disabledCells = document.querySelectorAll('.schedule-cell.disabled');
         disabledCells.forEach(cell => {
-            const day = cell.dataset.day;
-            const dayNames = {
-                monday: '周一',
-                tuesday: '周二',
-                wednesday: '周三',
-                thursday: '周四',
-                friday: '周五',
-                saturday: '周六',
-                sunday: '周日'
-            };
-            cell.textContent = dayNames[day] || day;
+            cell.classList.add('empty');
         });
     }
 
     // 绑定事件
     bindEvents() {
-        // 只监听可编辑单元格的变化（只有星期一的单元格）
-        const editableCells = document.querySelectorAll('.schedule-cell.editable');
-        editableCells.forEach(cell => {
+        // 监听所有可编辑的单元格变化（包括所有星期的单元格）
+        const allEditableCells = document.querySelectorAll('.schedule-cell[contenteditable="true"]');
+        allEditableCells.forEach(cell => {
             cell.addEventListener('input', (e) => this.handleCellInput(e));
             cell.addEventListener('blur', (e) => this.handleCellBlur(e));
             cell.addEventListener('focus', (e) => this.handleCellFocus(e));
@@ -74,11 +66,22 @@ class ScheduleManager {
     // 处理单元格失去焦点
     handleCellBlur(event) {
         const cell = event.target;
-        // 如果单元格为空，显示提示文字
-        if (!cell.textContent.trim()) {
-            cell.classList.add('empty');
-        } else {
-            cell.classList.remove('empty');
+        // 根据单元格类型处理
+        if (cell.classList.contains('editable')) {
+            // editable单元格：如果为空显示提示
+            if (!cell.textContent.trim()) {
+                cell.classList.add('empty');
+            } else {
+                cell.classList.remove('empty');
+            }
+        } else if (cell.classList.contains('disabled')) {
+            // disabled单元格：保持空状态，不自动填充标签
+            // 只有在初始化或清空操作时才显示标签
+            if (!cell.textContent.trim()) {
+                cell.classList.add('empty');
+            } else {
+                cell.classList.remove('empty');
+            }
         }
         this.saveData();
     }
@@ -86,7 +89,11 @@ class ScheduleManager {
     // 处理单元格获得焦点
     handleCellFocus(event) {
         const cell = event.target;
-        cell.classList.remove('empty');
+        // 对于editable单元格，移除empty类
+        if (cell.classList.contains('editable')) {
+            cell.classList.remove('empty');
+        }
+        // disabled单元格保持原样，不移除empty类（因为它可能显示星期标签）
     }
 
     // 处理键盘事件
@@ -111,9 +118,9 @@ class ScheduleManager {
     saveData() {
         const data = {};
 
-        // 只保存可编辑的单元格（星期一的数据）
-        const editableCells = document.querySelectorAll('.schedule-cell.editable');
-        editableCells.forEach(cell => {
+        // 保存所有可编辑的单元格数据（所有星期的所有单元格）
+        const allEditableCells = document.querySelectorAll('.schedule-cell[contenteditable="true"]');
+        allEditableCells.forEach(cell => {
             const day = cell.dataset.day;
             const period = cell.dataset.period;
             const content = cell.textContent.trim();
@@ -135,9 +142,9 @@ class ScheduleManager {
             if (savedData) {
                 const data = JSON.parse(savedData);
 
-                // 只加载可编辑单元格的数据
-                const editableCells = document.querySelectorAll('.schedule-cell.editable');
-                editableCells.forEach(cell => {
+                // 加载所有可编辑单元格的数据（包括editable和disabled类的）
+                const allEditableCells = document.querySelectorAll('.schedule-cell[contenteditable="true"]');
+                allEditableCells.forEach(cell => {
                     const day = cell.dataset.day;
                     const period = cell.dataset.period;
 
@@ -145,17 +152,18 @@ class ScheduleManager {
                         cell.textContent = data[day][period];
                         cell.classList.remove('empty');
                     } else {
+                        // 如果没有保存的数据，所有单元格都保持空状态
                         cell.classList.add('empty');
                     }
                 });
 
             } else {
                 // 首次使用，设置单元格状态
-                const editableCells = document.querySelectorAll('.schedule-cell.editable');
-                editableCells.forEach(cell => {
+                const allEditableCells = document.querySelectorAll('.schedule-cell[contenteditable="true"]');
+                allEditableCells.forEach(cell => {
+                    // 所有单元格都保持空状态
                     cell.classList.add('empty');
                 });
-                // 禁用单元格已经在initializeDisabledCells中设置好了
             }
         } catch (error) {
             console.error('加载数据时出错:', error);
@@ -167,14 +175,13 @@ class ScheduleManager {
     clearAllData() {
         localStorage.removeItem(this.storageKey);
 
-        // 重置可编辑单元格
-        const editableCells = document.querySelectorAll('.schedule-cell.editable');
-        editableCells.forEach(cell => {
+        // 重置所有可编辑单元格
+        const allEditableCells = document.querySelectorAll('.schedule-cell[contenteditable="true"]');
+        allEditableCells.forEach(cell => {
+            // 所有单元格都清空内容，保持空状态
             cell.textContent = '';
             cell.classList.add('empty');
         });
-
-        // 禁用单元格已经在initializeDisabledCells中重置好了
 
         this.showMessage('所有数据已清空');
     }
